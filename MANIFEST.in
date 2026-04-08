@@ -1,0 +1,17 @@
+include MANIFEST.in
+include requirements.txt
+include *.json
+include *.md
+include *.py
+include *.txt
+recursive-include helpdesk_custom_id *.css
+recursive-include helpdesk_custom_id *.csv
+recursive-include helpdesk_custom_id *.html
+recursive-include helpdesk_custom_id *.ico
+recursive-include helpdesk_custom_id *.js
+recursive-include helpdesk_custom_id *.json
+recursive-include helpdesk_custom_id *.md
+recursive-include helpdesk_custom_id *.png
+recursive-include helpdesk_custom_id *.py
+recursive-include helpdesk_custom_id *.svg
+recursive-include helpdesk_custom_id *.txt
