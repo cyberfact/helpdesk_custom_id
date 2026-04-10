@@ -21,7 +21,7 @@ TICKET_ID_PATTERN = "TCK-.YYYY.-.MM.-.#####"
 
 # Marker, an dem wir erkennen, dass der Betreff bereits eine ID enthält
 # (verhindert doppeltes Prefixing bei Mail-Replies des Kunden).
-SUBJECT_TAG_PREFIX = "[TCK-"
+SUBJECT_TAG_PREFIX = "TCK-"
 
 
 def set_custom_ticket_id(doc, method=None):
@@ -29,7 +29,7 @@ def set_custom_ticket_id(doc, method=None):
     before_insert-Hook für HD Ticket.
 
     - Vergibt eine neue menschenlesbare Ticket-ID, falls noch keine gesetzt ist.
-    - Stellt diese ID als [TCK-YYYY-MM-#####] dem Betreff voran, damit sie
+    - Stellt diese ID als TCK-YYYY-MM-##### dem Betreff voran, damit sie
       automatisch in jeder ein- und ausgehenden E-Mail sichtbar ist.
     """
 
@@ -41,4 +41,4 @@ def set_custom_ticket_id(doc, method=None):
     #    So wird bei eingehenden Replies nichts doppelt gepackt.
     subject = (doc.get("subject") or "Neue Anfrage").strip()
     if SUBJECT_TAG_PREFIX not in subject:
-        doc.subject = f"[{doc.custom_ticket_id}] {subject}"
+        doc.subject = f"{doc.custom_ticket_id} - {subject}"
